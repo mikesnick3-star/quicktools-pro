@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{ config.site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or config.site.name }}</title>
+    <meta name="description" content="{{ meta_description or 'Free, fast, and handy online tools: QR codes, URL shortener, PDF merge, text case converter and more.' }}">
+    <link rel="canonical" href="{{ canonical or request.url }}">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta property="og:title" content="{{ og_title or title or config.site.name }}">
+    <meta property="og:description" content="{{ og_description or meta_description }}">
+    <meta property="og:type" content="{{ og_type or 'website' }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:image" content="{{ og_image or (config.site.base_url ~ '/static/og-default.png') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="{{ config.site.twitter_handle }}">
+    {% if config.site.gtag_id %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ config.site.gtag_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ config.site.gtag_id }}');
+    </script>
+    {% endif %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "{{ config.site.name }}",
+      "url": "{{ config.site.base_url }}",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ config.site.base_url }}/search?q={query}",
+        "query-input": "required name=query"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand"><a href="/">{{ config.site.name }}</a></div>
+        <nav>
+          <a href="/qr">QR</a>
+          <a href="/shorten">Shorten</a>
+          <a href="/pdf-merge">PDF</a>
+          <a href="/text-tools">Text</a>
+          <a href="/seo">SEO Tools</a>
+          <a href="/blog">Blog</a>
+        </nav>
+      </header>
+
+      {% if config.site.ads_enabled %}
+      <div class="ads">Ad Slot (header) - slot {{ config.site.ad_slots.header }}</div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+
+      <section>
+        <div class="grid" style="margin-top:16px">
+          {% for s in sponsors %}
+          <div class="card">
+            <div class="badge">{{ s.label }}</div>
+            <h3><a href="{{ s.url }}" target="_blank" rel="nofollow sponsored noopener">{{ s.title }}</a></h3>
+            <p class="small">Rotates automatically every few minutes.</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% if config.site.ads_enabled %}
+      <div class="ads">Ad Slot (footer) - slot {{ config.site.ad_slots.footer }}</div>
+      {% endif %}
+
+      <footer>
+        <p>&copy; {{ config.site.name }} • <a href="/sitemap.xml">Sitemap</a> • <a href="/robots.txt">Robots</a> • <a href="/ads.txt">ads.txt</a> • <a href="/feed.xml">RSS</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

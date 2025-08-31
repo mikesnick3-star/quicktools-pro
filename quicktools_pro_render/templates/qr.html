@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>QR Code Generator</h1>
+  <form method="post">
+    <input class="input" name="data" placeholder="Text or URL" required>
+    <button class="btn" type="submit">Generate</button>
+  </form>
+  {% if qr_filename %}<div class="card" style="margin-top:16px"><p>Right-click to save.</p><img src="/uploads/{{ qr_filename }}" alt="QR Code"></div>{% endif %}
+{% endblock %}

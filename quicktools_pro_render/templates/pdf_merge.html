@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>PDF Merge</h1>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="files" accept="application/pdf" multiple required>
+    <button class="btn" type="submit">Merge PDFs</button>
+  </form>
+  {% if output_file %}<div class="alert"><a href="/uploads/{{ output_file }}" download>Download merged PDF</a></div>{% endif %}
+{% endblock %}

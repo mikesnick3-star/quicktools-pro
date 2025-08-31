@@ -1,0 +1,20 @@
+site:
+  name: QuickTools Pro
+  base_url: http://localhost:5000
+  ads_enabled: true
+  adsense_client: ca-pub-XXXXXXXXXXXXXXX
+  ad_slots:
+    header: '1234567890'
+    sidebar: '1234567891'
+    footer: '1234567892'
+  gtag_id: G-XXXXXXXXXX
+  lang: en
+  author: You
+  twitter_handle: '@yourhandle'
+sponsors:
+- title: Awesome Hosting - 60% OFF
+  url: https://example.com/?ref=you
+  label: Sponsored
+- title: "Buy a Coffee \u2615"
+  url: https://buymeacoffee.com/yourname
+  label: Tip Jar

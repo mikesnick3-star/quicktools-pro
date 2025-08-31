@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>OG Image Generator</h1>
+  <form method="post">
+    <input class="input" name="title" maxlength="80" placeholder="Title (max ~8–10 words)" required>
+    <button class="btn" type="submit">Generate 1200×630</button>
+  </form>
+  {% if image %}<div class="card" style="margin-top:16px"><img src="/uploads/{{ image }}" alt="OG Image" style="max-width:100%"></div>{% endif %}
+{% endblock %}

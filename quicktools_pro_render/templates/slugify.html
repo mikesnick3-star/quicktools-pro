@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Slugify</h1>
+  <form method="post">
+    <input class="input" name="title" placeholder="Paste a title..." required>
+    <button class="btn" type="submit">Make Slug</button>
+  </form>
+  {% if slug %}<div class="alert">Slug: <code>{{ slug }}</code></div>{% endif %}
+{% endblock %}

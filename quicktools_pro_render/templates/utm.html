@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>UTM Builder</h1>
+  <form method="post">
+    <input class="input" name="url" placeholder="Base URL e.g. https://example.com/page" required>
+    <div class="grid">
+      <div class="card"><label>source</label><input class="input" name="utm_source" placeholder="facebook"></div>
+      <div class="card"><label>medium</label><input class="input" name="utm_medium" placeholder="cpc"></div>
+      <div class="card"><label>campaign</label><input class="input" name="utm_campaign" placeholder="summer_sale"></div>
+      <div class="card"><label>term</label><input class="input" name="utm_term" placeholder="best+hosting"></div>
+      <div class="card"><label>content</label><input class="input" name="utm_content" placeholder="blue_banner"></div>
+    </div>
+    <button class="btn" type="submit">Build URL</button>
+  </form>
+  {% if result %}
+  <div class="alert"><strong>Result:</strong> <a href="{{ result }}" target="_blank">{{ result }}</a></div>
+  {% endif %}
+{% endblock %}

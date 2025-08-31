@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>SEO Tools</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>Meta Title Helper</h3>
+      <form method="post" action="/seo">
+        <input class="input" name="title" placeholder="Propose a title..." required>
+        <button class="btn" name="action" value="title_len">Check Length</button>
+      </form>
+      {% if title_len is not none %}<p class="small">Length: {{ title_len }} chars (50–60 ideal)</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Meta Description Helper</h3>
+      <form method="post" action="/seo">
+        <textarea name="desc" placeholder="Propose a description (140–160 chars)"></textarea>
+        <button class="btn" name="action" value="desc_len">Check Length</button>
+      </form>
+      {% if desc_len is not none %}<p class="small">Length: {{ desc_len }} chars</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Tag Preview</h3>
+      <form method="post" action="/seo">
+        <input class="input" name="p_title" placeholder="Page title">
+        <input class="input" name="p_desc" placeholder="Page description">
+        <input class="input" name="p_url" placeholder="Canonical URL">
+        <button class="btn" name="action" value="preview">Preview Tags</button>
+      </form>
+      {% if preview %}<pre>{{ preview }}</pre>{% endif %}
+    </div>
+  </div>
+{% endblock %}

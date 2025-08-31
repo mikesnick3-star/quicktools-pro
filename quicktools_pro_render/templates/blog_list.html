@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Blog</h1>
+  <div class="grid">
+    {% for p in posts %}
+    <div class="card">
+      <h3><a href="/blog/{{ p['slug'] }}">{{ p['title'] }}</a></h3>
+      <div class="meta"><span>{{ p['date'] }}</span> <span>{{ p['reading_time'] }} min read</span></div>
+      <p class="small">{{ p['excerpt'] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}

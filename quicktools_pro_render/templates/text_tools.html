@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Text Tools</h1>
+  <form method="post">
+    <textarea name="text" placeholder="Paste text here..." required>{{ text or "" }}</textarea>
+    <div style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" name="action" value="count">Word Count</button>
+      <button class="btn" name="action" value="upper">UPPERCASE</button>
+      <button class="btn" name="action" value="lower">lowercase</button>
+      <button class="btn" name="action" value="title">Title Case</button>
+    </div>
+  </form>
+  {% if result %}<div class="card"><pre style="white-space:pre-wrap">{{ result }}</pre></div>{% endif %}
+{% endblock %}

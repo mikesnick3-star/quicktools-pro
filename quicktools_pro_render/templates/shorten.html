@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>URL Shortener</h1>
+  <form method="post">
+    <input class="input" name="url" placeholder="https://example.com/page" required>
+    <button class="btn" type="submit">Shorten</button>
+  </form>
+  {% if short_url %}<div class="alert">Short URL: <a href="{{ short_url }}" target="_blank">{{ short_url }}</a></div>{% endif %}
+  {% if links %}
+  <h2>Your Links</h2>
+  <table><tr><th>Short</th><th>Target</th><th>Clicks</th></tr>
+    {% for row in links %}
+    <tr>
+      <td><a href="{{ config.site.base_url }}/{{ row['code'] }}" target="_blank">{{ config.site.base_url }}/{{ row['code'] }}</a></td>
+      <td class="small">{{ row['target'] }}</td>
+      <td>{{ row['clicks'] }}</td>
+    </tr>{% endfor %}
+  </table>{% endif %}
+{% endblock %}
